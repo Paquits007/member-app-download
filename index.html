@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Member app</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main>
+<h1>Member app</h1>
+<p class="note">Test copy</p>
+<p id="notandroid" hidden>This app is for Android phones.</p>
+<p id="missing" class="warn" hidden>The app did not open. Download and install it first.</p>
+<section id="get" hidden>
+<p>Download the app, install it, then tap <b>Open</b>.</p>
+<a id="download" class="button">Download app</a>
+<p class="note">Your phone may ask you to allow installing from this browser.</p>
+</section>
+<section id="pair" hidden>
+<p>Already installed, or it did not pair by itself?</p>
+<a id="open" class="button second">Open and pair</a>
+<p class="note"><a id="plain">Nothing happened? Try this link.</a></p>
+</section>
+<p id="nocode" hidden>To pair your phone, show a new QR code and scan it.</p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script src="page.js"></script>
+</body>
+</html>
