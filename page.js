@@ -12,6 +12,12 @@ function codeIn(hash) {
   return found ? { code: found[1], missing: Boolean(found[2]) } : null;
 }
 
+/** The code of a locked PC's screen after "#u=", or null. */
+function unlockIn(hash) {
+  const found = /^#u=([A-Za-z0-9_-]{22})$/.exec(hash);
+  return found ? found[1] : null;
+}
+
 /** The links for a code. `page` is this page's address without anything after "#". */
 function linksFor(code, page) {
   const app = `pcrental://pair?c=${code}`;
@@ -26,8 +32,14 @@ function show(doc, where, userAgent, clipboard) {
     el('notandroid').hidden = false;
     return;
   }
-  el('get').hidden = false;
   el('download').href = APK;
+  const unlock = unlockIn(where.hash);
+  if (unlock) {
+    el('unlock').hidden = false;
+    el('unlockopen').href = `intent://unlock?c=${unlock}#Intent;scheme=pcrental;package=${PACKAGE};end`;
+    return;
+  }
+  el('get').hidden = false;
   const found = codeIn(where.hash);
   el('nocode').hidden = Boolean(found);
   el('pair').hidden = !found;
